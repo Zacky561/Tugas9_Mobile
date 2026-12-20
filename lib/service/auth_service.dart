@@ -64,6 +64,12 @@ class AuthService {
         return 'Password terlalu lemah, gunakan kombinasi yang lebih kuat';
       case 'operation-not-allowed':
         return 'Metode login email/password belum diaktifkan';
+      case 'missing-email':
+        return 'Email tidak boleh kosong';
+      case 'missing-password':
+        return 'Password tidak boleh kosong';
+      case 'channel-error':
+        return 'Email dan password harus diisi';
       case 'too-many-requests':
         return 'Terlalu banyak percobaan, coba lagi beberapa saat lagi';
       case 'network-request-failed':

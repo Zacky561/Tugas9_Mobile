@@ -2,15 +2,18 @@ import 'package:firebase_auth/firebase_auth.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:material_ui/material_ui.dart';
 
+import 'firebase_options.dart';
 import 'pages/home_page.dart';
 import 'pages/login_page.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   try {
-    await Firebase.initializeApp();
-  } on FirebaseException catch (error) {
-    runApp(FirebaseConfigurationErrorApp(details: error.message ?? error.code));
+    await Firebase.initializeApp(
+      options: DefaultFirebaseOptions.currentPlatform,
+    );
+  } catch (error) {
+    runApp(FirebaseConfigurationErrorApp(details: error.toString()));
     return;
   }
   runApp(const MyApp());
@@ -59,24 +62,11 @@ class MyApp extends StatelessWidget {
       title: 'Tugas 9 - Auth',
       debugShowCheckedModeBanner: false,
       theme: ThemeData(colorSchemeSeed: Colors.blue, useMaterial3: true),
-      home: StreamBuilder<User?>(
-        stream: FirebaseAuth.instance.authStateChanges(),
-        builder: (context, snapshot) {
-          if (snapshot.connectionState == ConnectionState.waiting) {
-            return const Scaffold(
-              body: Center(child: CircularProgressIndicator()),
-            );
-          }
-          if (snapshot.hasError) {
-            return const Scaffold(
-              body: Center(
-                child: Text('Gagal memeriksa status autentikasi Firebase.'),
-              ),
-            );
-          }
-          return snapshot.hasData ? const HomePage() : const LoginPage();
-        },
-      ),
+      // Halaman awal ditentukan sekali saat aplikasi dibuka.
+      // Perpindahan halaman berikutnya (login, register, logout) eksplisit.
+      home: FirebaseAuth.instance.currentUser == null
+          ? const LoginPage()
+          : const HomePage(),
     );
   }
 }

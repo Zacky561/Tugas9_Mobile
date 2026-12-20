@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../service/auth_service.dart';
 import '../utils/validators.dart';
+import 'home_page.dart';
 import 'register_page.dart';
 
 class LoginPage extends StatefulWidget {
@@ -59,6 +60,12 @@ class _LoginPageState extends State<LoginPage> {
       );
       return;
     }
+
+    Navigator.pushAndRemoveUntil(
+      context,
+      MaterialPageRoute(builder: (_) => const HomePage()),
+      (route) => false,
+    );
   }
 
   @override
